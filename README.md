@@ -15,15 +15,15 @@ I'm a fullstack developer at **Office Dojo CRM Systems** in Los Angeles. I own d
 | **Home** | Introduction, key stats, and quick links to my experience and resume |
 | **About** | Background, current role, location, and education |
 | **Experience** | Timeline of professional roles and major builds |
-| **Skills** | Interactive toolkit across languages, frameworks, cloud/DevOps, and data. Selecting a skill shows where I've used it. |
 | **Projects** | Interactive star map of selected projects, each with tech stack, features, source code, and demo links |
+| **Skills** | Interactive toolkit across languages, frameworks, cloud/DevOps, and data. Selecting a skill shows where I've used it. |
 | **Contact** | Email, phone, resume, and a message form that opens a pre-filled email |
 
 ## Featured projects
 
+- **[Tabli](https://github.com/looksorn789/Tabli)**: Startup I founded that creates websites for clients. *Details coming soon.* [Live](https://tabli.website)
+- **[CourseHub](https://github.com/looksorn789/CourseHub)**: Academic collaboration platform (React, Flask, Supabase Auth, MongoDB). Team project. [Live](https://coursehub.blog) · [Demo](https://youtu.be/SAqRzDYyfaU)
 - **[InterviewPrepAI](https://github.com/looksorn789/InterviewPrepAi)**: AI-powered interview preparation platform (React, ASP.NET Core, PostgreSQL, AWS Cognito, S3, Docker). *In progress.*
-- **[CourseHub](https://github.com/looksorn789/CourseHub)**: Academic collaboration platform (React, Flask, Supabase Auth, MongoDB). Team project. [Demo](https://youtu.be/SAqRzDYyfaU)
-- **[Idiot Card Game](https://github.com/looksorn789/Idiot-Card-Game)**: Real-time online multiplayer card game (C#, React, sockets)
 - **[My Daily Journal](https://github.com/looksorn789/My-Daily-Journal)**: Journaling web app with mood board and calendar. [Live](https://looksorn789.github.io/My-Daily-Journal/)
 - **[Distributed Chat](https://github.com/MNRainDrop/CECS-327-Project1)**: Socket-based distributed chat system (Python). Team project.
 - **[Keys To The Kingdom](https://github.com/zsanchez6/KeysToTheKingdom)**: Unity adventure game (C#). Team project. [Demo](https://youtu.be/e6bru3lDydA)

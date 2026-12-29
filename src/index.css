@@ -615,13 +615,16 @@ a.button {
 .experience-section {
   background: linear-gradient(180deg, #060711, #080816);
 }
+.experience-section > .section-heading > p {
+  font-size: 16px;
+}
 .experience-section > .section-heading {
   margin-bottom: 70px;
 }
 .timeline {
   position: relative;
-  max-width: 1050px;
-  margin-left: auto;
+  max-width: 1240px;
+  margin-inline: auto;
 }
 .trajectory {
   position: absolute;
@@ -640,7 +643,7 @@ a.button {
   min-height: 250px;
   position: relative;
   display: grid;
-  grid-template-columns: 115px 160px 1fr;
+  grid-template-columns: 115px 190px 1fr;
   border-top: 1px solid var(--line);
   padding: 35px 0 38px;
 }
@@ -657,7 +660,7 @@ a.button {
   display: grid;
   place-items: center;
   color: var(--cyan);
-  font: 400 8px DM Mono;
+  font: 400 11px DM Mono;
   box-shadow: 0 0 25px rgba(117, 230, 255, 0.06);
 }
 .mission-node i {
@@ -671,21 +674,21 @@ a.button {
   box-shadow: 0 0 9px var(--cyan);
 }
 .exp-period {
-  color: #687086;
-  font: 400 9px DM Mono;
-  letter-spacing: 0.13em;
-  padding-top: 16px;
+  color: #858da5;
+  font: 400 12px DM Mono;
+  letter-spacing: 0.08em;
+  padding-top: 14px;
 }
 .exp-main h3 {
-  font: 500 clamp(1.45rem, 2.2vw, 2.15rem) Space Grotesk;
+  font: 500 clamp(1.65rem, 2.6vw, 2.6rem) Space Grotesk;
   margin: 0;
   letter-spacing: -0.025em;
 }
 .exp-main h4 {
   margin: 8px 0 22px;
   color: var(--cyan);
-  font: 400 9px DM Mono;
-  letter-spacing: 0.16em;
+  font: 400 12.5px/1.6 DM Mono;
+  letter-spacing: 0.12em;
 }
 .exp-main > p,
 .exp-reveal p {
@@ -695,7 +698,7 @@ a.button {
   line-height: 1.75;
 }
 .exp-points {
-  max-width: 720px;
+  max-width: 880px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -705,8 +708,8 @@ a.button {
 .exp-points li {
   position: relative;
   padding-left: 22px;
-  color: #a2a9be;
-  font-size: 13.5px;
+  color: #b3b9cc;
+  font-size: 17px;
   line-height: 1.7;
 }
 .exp-points li:before {
@@ -730,9 +733,9 @@ a.button {
 }
 .tags span {
   border: 1px solid var(--line);
-  padding: 6px 9px;
-  color: #8990a8;
-  font: 400 8px DM Mono;
+  padding: 7px 11px;
+  color: #a0a7bd;
+  font: 400 11.5px DM Mono;
   letter-spacing: 0.08em;
 }
 
@@ -916,6 +919,35 @@ a.button {
 }
 .projects-section .section-heading .eyebrow {
   grid-column: 1/-1;
+}
+.star-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 30px);
+  margin: 60px 0 0;
+  position: relative;
+  text-align: center;
+  font: 500 clamp(2rem, 5vw, 4.4rem)/1.1 Space Grotesk;
+  letter-spacing: -0.03em;
+}
+.star-prompt span {
+  background: linear-gradient(100deg, var(--cyan), #d9dcff 48%, var(--violet));
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(130, 140, 255, 0.35));
+}
+.star-prompt svg {
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 10px var(--cyan));
+  animation: twinkle 3s infinite;
+}
+.star-prompt svg:last-child {
+  color: var(--violet);
+  animation-delay: 1.5s;
 }
 .galaxy {
   height: 570px;
@@ -1224,7 +1256,7 @@ footer > button {
   backdrop-filter: blur(18px);
   display: grid;
   place-items: center;
-  padding: 5vw;
+  padding: 3vh 2vw;
   animation: modalFade 0.35s ease;
 }
 @keyframes modalFade {
@@ -1233,11 +1265,12 @@ footer > button {
   }
 }
 .modal-shell {
-  width: min(1050px, 100%);
-  max-height: 90vh;
+  width: min(1680px, 100%);
+  min-height: min(720px, 94vh);
+  max-height: 94vh;
   overflow: auto;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 2.35fr 1fr;
   background: #090a17;
   border: 1px solid rgba(173, 183, 223, 0.2);
   position: relative;
@@ -1252,10 +1285,10 @@ footer > button {
 .modal-close {
   position: absolute;
   z-index: 2;
-  right: 18px;
-  top: 18px;
-  width: 38px;
-  height: 38px;
+  right: 14px;
+  top: 14px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: rgba(8, 9, 21, 0.7);
@@ -1264,7 +1297,7 @@ footer > button {
   place-items: center;
 }
 .project-preview {
-  min-height: 550px;
+  min-height: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -1276,6 +1309,73 @@ footer > button {
       transparent 45%
     ),
     #080914;
+}
+.gallery-frame {
+  position: relative;
+  align-self: stretch;
+  width: calc(100% - 80px);
+  margin: 40px 0;
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.gallery-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.6) brightness(0.16);
+  transform: scale(1.15);
+}
+.gallery-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: modalFade 0.35s ease;
+}
+.gallery-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 196, 232, 0.35);
+  background: rgba(8, 9, 21, 0.82);
+  color: white;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  transition: 0.25s;
+}
+.gallery-arrow:hover {
+  border-color: var(--project-color);
+  color: var(--project-color);
+}
+.gallery-arrow.prev {
+  left: 18px;
+}
+.gallery-arrow.prev svg {
+  transform: rotate(180deg);
+}
+.gallery-arrow.next {
+  right: 18px;
+}
+.gallery-count {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(8, 9, 21, 0.82);
+  color: #d9deee;
+  font: 400 12px DM Mono;
 }
 .preview-orb {
   position: absolute;
@@ -1328,11 +1428,13 @@ footer > button {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .modal-copy {
-  padding: 65px 50px 45px;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 40px 40px 0;
 }
 .modal-copy > small {
   color: var(--cyan);
-  font: 400 8px DM Mono;
+  font: 400 11px DM Mono;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1342,8 +1444,8 @@ footer > button {
   margin: 18px 0 22px;
 }
 .modal-copy > p {
-  color: #949bad;
-  font-size: 13px;
+  color: #a3aabd;
+  font-size: 16px;
   line-height: 1.8;
 }
 .modal-meta {
@@ -1357,15 +1459,16 @@ footer > button {
 .modal-meta div {
   display: grid;
   gap: 8px;
+  align-content: start;
 }
 .modal-meta span {
-  color: #5d6478;
-  font: 400 8px DM Mono;
+  color: #7d859c;
+  font: 400 11px DM Mono;
   letter-spacing: 0.12em;
 }
 .modal-meta strong {
-  color: #b6bbcc;
-  font-size: 10px;
+  color: #c3c8d8;
+  font-size: 14px;
   line-height: 1.6;
   font-weight: 400;
 }
@@ -1373,8 +1476,8 @@ footer > button {
   display: grid;
   gap: 10px;
   margin-top: 25px;
-  color: #a8aec1;
-  font-size: 11px;
+  color: #b3b9ca;
+  font-size: 14px;
 }
 .feature-list span {
   display: flex;
@@ -1386,8 +1489,10 @@ footer > button {
 }
 .modal-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 35px;
+  margin-top: auto;
+  padding-top: 30px;
 }
 .modal-actions a {
   border: 1px solid var(--line);
@@ -1397,7 +1502,7 @@ footer > button {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 400 8px DM Mono;
+  font: 400 11px DM Mono;
   letter-spacing: 0.12em;
 }
 
@@ -1488,6 +1593,10 @@ footer > button {
   }
   .modal-shell {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .modal-copy {
+    padding: 10px 40px 40px;
   }
   .project-preview {
     min-height: 360px;
@@ -1510,7 +1619,7 @@ footer > button {
     border-left: 0;
   }
   .exp-points li {
-    font-size: 13px;
+    font-size: 15px;
   }
   .cursor-dot,
   .cursor-halo {
@@ -1652,7 +1761,43 @@ footer > button {
     display: block;
   }
   .project-preview {
-    min-height: 260px;
+    min-height: 300px;
+  }
+  .gallery-frame {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 1.45;
+    border: 0;
+    border-radius: 0;
+  }
+  .project-modal {
+    padding: 2vh 0;
+  }
+  .project-preview:has(.gallery-frame) {
+    min-height: 0;
+  }
+  /* Wide screenshots get a slight vertical stretch so they aren't tiny on phones. */
+  .gallery-image {
+    inset: 50% auto auto 0;
+    height: auto;
+    min-height: 80%;
+    max-height: 100%;
+    object-fit: fill;
+    transform: translateY(-50%);
+  }
+  .gallery-count {
+    bottom: 3px;
+    padding: 2px 12px;
+  }
+  .gallery-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .gallery-arrow.prev {
+    left: 10px;
+  }
+  .gallery-arrow.next {
+    right: 10px;
   }
   .modal-copy {
     padding: 36px 24px;

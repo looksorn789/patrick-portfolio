@@ -1,5 +1,17 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import portrait from "./assets/patrick.jpg";
+import courseHubAbout from "./assets/coursehub/about.png";
+import courseHubChannel from "./assets/coursehub/channel.png";
+import courseHubChatPopup from "./assets/coursehub/chat-popup.png";
+import courseHubExplore from "./assets/coursehub/explore.png";
+import courseHubFeed from "./assets/coursehub/home-feed.png";
+import courseHubLanding from "./assets/coursehub/landing.png";
+import courseHubMessages from "./assets/coursehub/messages.png";
+import courseHubMessagesPopup from "./assets/coursehub/messages-popup.png";
+import courseHubProfile from "./assets/coursehub/profile.png";
+import tabliChat from "./assets/tabli/admin-chat.png";
+import tabliPricing from "./assets/tabli/pricing.png";
+import tabliSignUp from "./assets/tabli/sign-up.png";
 
 type IconName =
   | "home"
@@ -110,8 +122,8 @@ const navItems: { id: string; label: string; icon: IconName }[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "about", label: "About", icon: "user" },
   { id: "experience", label: "Experience", icon: "orbit" },
-  { id: "skills", label: "Skills", icon: "spark" },
   { id: "projects", label: "Projects", icon: "grid" },
+  { id: "skills", label: "Skills", icon: "spark" },
   { id: "contact", label: "Contact", icon: "message" },
 ];
 
@@ -140,47 +152,44 @@ const experiences = [
     role: "Fullstack Developer",
     company: "OFFICE DOJO CRM SYSTEMS · LOS ANGELES, CA · ON-SITE",
     points: [
-      "Own day-to-day development and production support for a real estate CRM and subscription platform (Node.js/Express, MySQL, Redis, React), taking over maintenance from an international contract team.",
-      "Built an end-to-end lead pipeline from sales rep leads to booked appointments to paying subscribers. Appointments close automatically when Stripe confirms payment, subscribers are credited to the right rep through referral links, and lead notes are kept as permanent customer history.",
-      "Run deployments on AWS (EC2, S3, CloudFront, Parameter Store) through GitHub Actions CI/CD with database migrations, and extend a 2,500+ test Jest/Vitest suite with every change.",
-      "Built a business-card lead capture app with Flask, Amazon Textract OCR, S3, DynamoDB, and SES, including multi-step owner sign-up, location-based access, and automated follow-up email.",
-      "Shipped client portal features including guest showing requests, saved homes with QR sharing, listing alerts, home value reports, and a full mobile responsiveness pass.",
-      "Secured file uploads by serving any non-preview file type as a download, preventing stored cross-site scripting (XSS) while still allowing all attachment types.",
+      "Own development and production support for a real estate CRM, with a client portal that is fully responsive on every screen size.",
+      "Built the full sales pipeline, from lead to booked appointment to paying subscriber, with Stripe payments closing deals automatically.",
+      "Ship to AWS through GitHub Actions CI/CD, backed by 2,500+ automated tests.",
+      "Built business-card lead capture, a major feature integrated into the Node.js CRM that uses Amazon Textract to turn scanned cards into leads, with automated email follow-up.",
+      "Launched client portal features: showing requests, QR home sharing, listing alerts, and home value reports.",
+      "Closed a stored XSS risk in file uploads without restricting attachment types.",
     ],
     tech: ["React", "Node.js", "Express", "MySQL", "Redis", "Stripe", "AWS", "GitHub Actions", "Jest", "Vitest", "Flask"],
   },
+  // TODO(Tabli): placeholder. Fill in dates, real bullet points, and tech.
   {
-    period: "JUL 2026 — PRESENT",
-    role: "Full Stack Developer",
-    company: "INTERVIEWPREPAI · PERSONAL PROJECT · IN PROGRESS",
-    points: [
-      "Designing a scalable full-stack interview preparation platform with a React frontend and an ASP.NET Core Web API backend.",
-      "Developing RESTful APIs for user authentication, resume analysis, coding practice, and AI-powered mock interviews.",
-      "Implementing secure authentication with AWS Cognito and JWT, and integrating AWS S3 for resume storage.",
-      "Designing a normalized PostgreSQL database and documenting the application's architecture, API structure, and ownership.",
-    ],
-    tech: ["React", "ASP.NET Core", "C#", "PostgreSQL", "AWS Cognito", "S3", "Docker"],
+    period: "DATES COMING SOON",
+    role: "Founder",
+    company: "TABLI · STARTUP",
+    points: ["Founded a startup that creates websites for clients. More details coming soon."],
+    tech: ["Web Design", "Web Development"],
   },
   {
     period: "AUG 2024 — NOV 2024",
     role: "Full Stack Developer",
     company: "COURSEHUB · TEAM PROJECT · CSULB",
     points: [
-      "Developed a full-stack academic platform that lets students manage courses, share resources, and collaborate with classmates.",
-      "Used Flask and Supabase for authentication and sessions, issuing JWTs with 30-minute inactivity expiration, and MongoDB for user data, friendships, and messaging.",
-      "Implemented CRUD operations for posts, comments, and user profiles through RESTful API endpoints, keeping authentication, data access, and frontend concerns separate.",
+      "Built a full-stack platform where students manage courses, share resources, and collaborate.",
+      "Secured sign-in with Supabase and JWT sessions that expire after 30 minutes of inactivity.",
+      "Developed REST APIs for posts, comments, profiles, friendships, and messaging on Flask and MongoDB.",
     ],
     tech: ["React", "Tailwind CSS", "Flask", "Supabase Auth", "MongoDB", "JWT"],
   },
   {
-    period: "AUG 2022 — AUG 2025",
-    role: "Server, Customer Service & Cashier",
-    company: "TAMPOPO SUSHI AND RAMEN · CERRITOS, CA",
+    period: "JUL 2026 — PRESENT",
+    role: "Full Stack Developer",
+    company: "INTERVIEWPREPAI · PERSONAL PROJECT · IN PROGRESS",
     points: [
-      "Delivered high-volume customer service while accurately managing orders, payments, and customer requests in a fast-paced environment.",
-      "Communicated with customers and teammates to resolve issues, coordinate orders, and keep service efficient during peak hours.",
+      "Building an interview prep platform with resume analysis, coding practice, and AI mock interviews.",
+      "Developing the ASP.NET Core API with AWS Cognito sign-in and S3 resume storage.",
+      "Designed a normalized PostgreSQL schema and documented the full architecture.",
     ],
-    tech: ["Customer Service", "Communication", "Teamwork"],
+    tech: ["React", "ASP.NET Core", "C#", "PostgreSQL", "AWS Cognito", "S3", "Docker"],
   },
 ];
 
@@ -201,7 +210,7 @@ const skillGroups = [
       ],
       [
         "C#",
-        "ASP.NET Core Web APIs for InterviewPrepAI, a real-time multiplayer card game server, and Unity gameplay systems.",
+        "ASP.NET Core Web APIs for InterviewPrepAI and Unity gameplay systems.",
         "PROJECTS",
       ],
       [
@@ -307,6 +316,58 @@ const skillGroups = [
 ];
 
 const projects = [
+  // TODO(Tabli): placeholder. Fill in description, role, tech, and features,
+  // and swap in newer screenshots (src/assets/tabli).
+  // Worth mentioning: it already earns revenue from client work.
+  {
+    name: "TABLI",
+    kicker: "Web design startup",
+    description:
+      "A startup I founded that creates websites for clients. More details coming soon.",
+    role: "Startup · Founder",
+    tech: [],
+    features: [],
+    github: "https://github.com/looksorn789/Tabli",
+    demo: "",
+    live: "https://tabli.website",
+    images: [
+      { src: tabliSignUp, alt: "Tabli client sign-up page" },
+      { src: tabliPricing, alt: "Tabli pricing plans" },
+      { src: tabliChat, alt: "Tabli admin chat with a customer" },
+    ],
+    color: "#ffe27a",
+    pos: ["6%", "10%"],
+  },
+  {
+    name: "COURSEHUB",
+    kicker: "Academic platform",
+    description:
+      "A full-stack academic platform that lets students manage courses, share resources, and collaborate with classmates, built with security and scalability in mind.",
+    role: "Team project · Full Stack Developer",
+    tech: ["React", "Tailwind CSS", "Flask", "Supabase Auth", "MongoDB", "JWT"],
+    features: [
+      "Supabase auth with JWT sessions",
+      "30-minute inactivity expiry",
+      "Friendships & messaging",
+      "Posts, comments & profile CRUD",
+    ],
+    github: "https://github.com/looksorn789/CourseHub",
+    demo: "https://youtu.be/SAqRzDYyfaU",
+    live: "https://coursehub.blog",
+    images: [
+      { src: courseHubLanding, alt: "CourseHub landing page" },
+      { src: courseHubAbout, alt: "CourseHub about page" },
+      { src: courseHubFeed, alt: "CourseHub home feed" },
+      { src: courseHubProfile, alt: "CourseHub student profile" },
+      { src: courseHubChannel, alt: "CourseHub study group channel" },
+      { src: courseHubExplore, alt: "CourseHub explore channels page" },
+      { src: courseHubChatPopup, alt: "CourseHub chat popup with a shared post" },
+      { src: courseHubMessagesPopup, alt: "CourseHub messages popup" },
+      { src: courseHubMessages, alt: "CourseHub full-page messages" },
+    ],
+    color: "#75e6ff",
+    pos: ["44%", "5%"],
+  },
   {
     name: "INTERVIEWPREPAI",
     kicker: "AI interview prep",
@@ -325,25 +386,7 @@ const projects = [
     github: "https://github.com/looksorn789/InterviewPrepAi",
     demo: "",
     color: "#7c82ff",
-    pos: ["6%", "10%"],
-  },
-  {
-    name: "COURSEHUB",
-    kicker: "Academic platform",
-    description:
-      "A full-stack academic platform that lets students manage courses, share resources, and collaborate with classmates, built with security and scalability in mind.",
-    role: "Team project · Full Stack Developer",
-    tech: ["React", "Tailwind CSS", "Flask", "Supabase Auth", "MongoDB", "JWT"],
-    features: [
-      "Supabase auth with JWT sessions",
-      "30-minute inactivity expiry",
-      "Friendships & messaging",
-      "Posts, comments & profile CRUD",
-    ],
-    github: "https://github.com/looksorn789/CourseHub",
-    demo: "https://youtu.be/SAqRzDYyfaU",
-    color: "#75e6ff",
-    pos: ["44%", "5%"],
+    pos: ["72%", "24%"],
   },
   {
     name: "DISTRIBUTED CHAT",
@@ -356,19 +399,6 @@ const projects = [
     github: "https://github.com/MNRainDrop/CECS-327-Project1",
     demo: "",
     color: "#ffbd6d",
-    pos: ["72%", "24%"],
-  },
-  {
-    name: "IDIOT CARD GAME",
-    kicker: "Multiplayer card game",
-    description:
-      "An online multiplayer version of the card game Idiot, with special cards and synchronized gameplay.",
-    role: "Personal project",
-    tech: ["C#", "React", "Vite", "Sockets"],
-    features: ["Host transfer", "Room codes", "Real-time gameplay", "Special card abilities"],
-    github: "https://github.com/looksorn789/Idiot-Card-Game",
-    demo: "",
-    color: "#b891ff",
     pos: ["16%", "48%"],
   },
   {
@@ -439,6 +469,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [activeSkill, setActiveSkill] = useState<[number, number]>([1, 0]);
   const [activeProject, setActiveProject] = useState<number | null>(null);
+  const [activeImage, setActiveImage] = useState(0);
   const [sent, setSent] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -484,6 +515,27 @@ export default function App() {
       document.body.style.overflow = "";
     };
   }, [activeProject]);
+
+  const project = activeProject !== null ? projects[activeProject] : null;
+  const images = project?.images ?? [];
+
+  const openProject = (i: number) => {
+    setActiveImage(0);
+    setActiveProject(i);
+  };
+  const stepImage = (step: number) =>
+    setActiveImage((current) => (current + step + images.length) % images.length);
+
+  useEffect(() => {
+    if (activeProject === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProject(null);
+      if (images.length > 1 && e.key === "ArrowLeft") stepImage(-1);
+      if (images.length > 1 && e.key === "ArrowRight") stepImage(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeProject, images.length]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -675,7 +727,7 @@ export default function App() {
         <SectionTitle
           eyebrow="WORK EXPERIENCE"
           title="EXPERIENCE"
-          copy="Professional roles and major builds, most recent first."
+          copy="Professional roles and major builds."
         />
         <div className="timeline">
           <div className="trajectory" />
@@ -705,8 +757,58 @@ export default function App() {
         </div>
       </section>
 
+      <section id="projects" className="section projects-section">
+        <div className="section-number">03 / PROJECTS</div>
+        <SectionTitle
+          eyebrow="SELECTED PROJECTS"
+          title="SELECTED WORK"
+          copy="Personal and team builds outside of my day job. Select a project to see its tech stack, key features, and source code."
+        />
+        <p className="star-prompt reveal">
+          <Icon name="spark" />
+          <span>Click on the stars</span>
+          <Icon name="spark" />
+        </p>
+        <div className="galaxy reveal">
+          <svg
+            className="constellation-lines"
+            viewBox="0 0 1000 530"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M72 64 452 38 732 138 692 382 512 245 172 266 72 64" />
+            <path d="m452 38 60 207" />
+          </svg>
+          {projects.map((project, i) => (
+            <button
+              className="project-star"
+              key={project.name}
+              style={
+                {
+                  left: project.pos[0],
+                  top: project.pos[1],
+                  "--star-color": project.color,
+                } as React.CSSProperties
+              }
+              onClick={() => openProject(i)}
+            >
+              <span className="star-core">
+                <i />
+              </span>
+              <b>{String(i + 1).padStart(2, "0")}</b>
+              <strong>{project.name}</strong>
+              <small>{project.kicker}</small>
+            </button>
+          ))}
+          <div className="galaxy-caption">
+            SELECT A PROJECT FOR DETAILS{" "}
+            <span>{String(projects.length).padStart(2, "0")} PROJECTS</span>
+          </div>
+        </div>
+      </section>
+
       <section id="skills" className="section skills-section">
-        <div className="section-number">03 / SKILLS</div>
+        <div className="section-number">04 / SKILLS</div>
         <SectionTitle
           eyebrow="TECHNICAL SKILLS"
           title="TECHNICAL TOOLKIT"
@@ -752,51 +854,6 @@ export default function App() {
               <span /> {selectedSkill[2]} EXPERIENCE
             </div>
           </aside>
-        </div>
-      </section>
-
-      <section id="projects" className="section projects-section">
-        <div className="section-number">04 / PROJECTS</div>
-        <SectionTitle
-          eyebrow="SELECTED PROJECTS"
-          title="SELECTED WORK"
-          copy="Personal and team builds outside of my day job. Select a project to see its tech stack, key features, and source code."
-        />
-        <div className="galaxy reveal">
-          <svg
-            className="constellation-lines"
-            viewBox="0 0 1000 530"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M72 64 452 38 732 138 692 382 512 245 172 266 72 64" />
-            <path d="m452 38 60 207" />
-          </svg>
-          {projects.map((project, i) => (
-            <button
-              className="project-star"
-              key={project.name}
-              style={
-                {
-                  left: project.pos[0],
-                  top: project.pos[1],
-                  "--star-color": project.color,
-                } as React.CSSProperties
-              }
-              onClick={() => setActiveProject(i)}
-            >
-              <span className="star-core">
-                <i />
-              </span>
-              <b>{String(i + 1).padStart(2, "0")}</b>
-              <strong>{project.name}</strong>
-              <small>{project.kicker}</small>
-            </button>
-          ))}
-          <div className="galaxy-caption">
-            SELECT A PROJECT FOR DETAILS{" "}
-            <span>{String(projects.length).padStart(2, "0")} PROJECTS</span>
-          </div>
         </div>
       </section>
 
@@ -918,7 +975,7 @@ export default function App() {
         <button onClick={() => scrollTo("home")}>BACK TO TOP ↑</button>
       </footer>
 
-      {activeProject !== null && (
+      {activeProject !== null && project && (
         <div
           className="project-modal"
           role="dialog"
@@ -936,40 +993,82 @@ export default function App() {
             </button>
             <div
               className="project-preview"
-              style={{ "--project-color": projects[activeProject].color } as React.CSSProperties}
+              style={{ "--project-color": project.color } as React.CSSProperties}
             >
-              <div className="mock-browser">
-                <span />
-                <span />
-                <span />
-                <div className="mock-nav" />
-                <div className="mock-title" />
-                <div className="mock-grid">
-                  <i />
-                  <i />
-                  <i />
+              {images.length > 0 ? (
+                <div className="gallery-frame">
+                  <img
+                    className="gallery-backdrop"
+                    src={images[activeImage].src}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <img
+                    key={images[activeImage].src}
+                    className="gallery-image"
+                    src={images[activeImage].src}
+                    alt={images[activeImage].alt}
+                  />
+                  {images.length > 1 && (
+                    <>
+                      <button
+                        className="gallery-arrow prev"
+                        onClick={() => stepImage(-1)}
+                        aria-label="Previous image"
+                      >
+                        <Icon name="arrow" />
+                      </button>
+                      <button
+                        className="gallery-arrow next"
+                        onClick={() => stepImage(1)}
+                        aria-label="Next image"
+                      >
+                        <Icon name="arrow" />
+                      </button>
+                      <div className="gallery-count" aria-live="polite">
+                        {activeImage + 1} / {images.length}
+                      </div>
+                    </>
+                  )}
                 </div>
-              </div>
-              <div className="preview-orb" />
+              ) : (
+                <>
+                  <div className="mock-browser">
+                    <span />
+                    <span />
+                    <span />
+                    <div className="mock-nav" />
+                    <div className="mock-title" />
+                    <div className="mock-grid">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                  </div>
+                  <div className="preview-orb" />
+                </>
+              )}
             </div>
             <div className="modal-copy">
               <small>
-                {projects[activeProject].kicker} / 0{activeProject + 1}
+                {project.kicker} / 0{activeProject + 1}
               </small>
-              <h2 id="project-title">{projects[activeProject].name}</h2>
-              <p>{projects[activeProject].description}</p>
+              <h2 id="project-title">{project.name}</h2>
+              <p>{project.description}</p>
               <div className="modal-meta">
                 <div>
                   <span>PROJECT TYPE</span>
-                  <strong>{projects[activeProject].role}</strong>
+                  <strong>{project.role}</strong>
                 </div>
-                <div>
-                  <span>TECH STACK</span>
-                  <strong>{projects[activeProject].tech.join(" · ")}</strong>
-                </div>
+                {project.tech.length > 0 && (
+                  <div>
+                    <span>TECH STACK</span>
+                    <strong>{project.tech.join(" · ")}</strong>
+                  </div>
+                )}
               </div>
               <div className="feature-list">
-                {projects[activeProject].features.map((f) => (
+                {project.features.map((f) => (
                   <span key={f}>
                     <Icon name="check" size={15} />
                     {f}
@@ -977,14 +1076,22 @@ export default function App() {
                 ))}
               </div>
               <div className="modal-actions">
-                {projects[activeProject].demo && (
-                  <a href={projects[activeProject].demo} target="_blank" rel="noreferrer">
-                    LIVE DEMO <Icon name="external" />
+                {project.live && (
+                  <a href={project.live} target="_blank" rel="noreferrer">
+                    LIVE SITE <Icon name="external" />
                   </a>
                 )}
-                <a href={projects[activeProject].github} target="_blank" rel="noreferrer">
-                  SOURCE <Icon name="github" />
-                </a>
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noreferrer">
+                    {project.live ? "DEMO VIDEO" : "LIVE DEMO"}{" "}
+                    <Icon name="external" />
+                  </a>
+                )}
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noreferrer">
+                    SOURCE <Icon name="github" />
+                  </a>
+                )}
               </div>
             </div>
           </div>
