@@ -6,7 +6,7 @@ My personal portfolio, covering my work as a fullstack developer, my professiona
 
 ## About me
 
-I'm a fullstack developer at **Office Dojo CRM Systems** in Los Angeles. I own day-to-day development and production support for a real estate CRM and subscription platform built with React, Node.js/Express, MySQL, Redis, Stripe, and AWS. I hold a **B.S. in Computer Science from California State University, Long Beach**, and I'm open to new opportunities: full-time, part-time, contract, or freelance.
+I'm the Head Software Developer at **Office Dojo CRM Systems** in Los Angeles. I own day-to-day development and production support for a real estate CRM and subscription platform built with React, Node.js/Express, MySQL, Redis, Stripe, and AWS. I hold a **B.S. in Computer Science from California State University, Long Beach**, and I'm open to new opportunities: full-time, part-time, contract, or freelance.
 
 ## Sections
 
@@ -79,7 +79,7 @@ To update the resume, replace `public/Patrick_Bootchot_Resume.pdf` and keep the 
 ## Contact
 
 - **Website:** [patrick-dev.cloud](https://patrick-dev.cloud/)
-- **Email:** [patandjisoo@gmail.com](mailto:patandjisoo@gmail.com)
+- **Email:** [pbootchot2002@gmail.com](mailto:pbootchot2002@gmail.com)
 - **GitHub:** [github.com/looksorn789](https://github.com/looksorn789)
 - **LinkedIn:** [Pornthep (Patrick) Bootchot](https://www.linkedin.com/in/pornthep-bootchot-35401225b/)
 

@@ -10,6 +10,10 @@ import courseHubMessages from "./assets/coursehub/messages.png";
 import courseHubMessagesPopup from "./assets/coursehub/messages-popup.png";
 import courseHubProfile from "./assets/coursehub/profile.png";
 import tabliChat from "./assets/tabli/admin-chat.png";
+import tabliPortal from "./assets/tabli/client-portal.png";
+import tabliLanding from "./assets/tabli/landing.png";
+import tabliWebsite from "./assets/tabli/my-website.png";
+import tabliPortfolio from "./assets/tabli/portfolio.png";
 import tabliPricing from "./assets/tabli/pricing.png";
 import tabliSignUp from "./assets/tabli/sign-up.png";
 
@@ -129,7 +133,7 @@ const navItems: { id: string; label: string; icon: IconName }[] = [
 
 const contact = {
   name: "Patrick Bootchot",
-  email: "patandjisoo@gmail.com",
+  email: "pbootchot2002@gmail.com",
   phone: "(323) 703-9533",
   phoneHref: "tel:+13237039533",
   github: "https://github.com/looksorn789",
@@ -141,7 +145,7 @@ const resumeUrl = `${import.meta.env.BASE_URL}Patrick_Bootchot_Resume.pdf`;
 
 const heroStats = [
   { value: "650+", label: "Commits shipped at Office Dojo" },
-  { value: "2,500+", label: "Automated tests maintained" },
+  { value: "7,800+", label: "Automated tests maintained" },
   { value: "5", label: "Codebases contributed to" },
   { value: "B.S.", label: "Computer Science, CSULB" },
 ];
@@ -149,36 +153,88 @@ const heroStats = [
 const experiences = [
   {
     period: "SEP 2026 — PRESENT",
-    role: "Fullstack Developer",
+    role: "Head Software Developer",
     company: "OFFICE DOJO CRM SYSTEMS · LOS ANGELES, CA · ON-SITE",
     points: [
       "Own development and production support for a real estate CRM, with a client portal that is fully responsive on every screen size.",
       "Built the full sales pipeline, from lead to booked appointment to paying subscriber, with Stripe payments closing deals automatically.",
-      "Ship to AWS through GitHub Actions CI/CD, backed by 2,500+ automated tests.",
-      "Built business-card lead capture, a major feature integrated into the Node.js CRM that uses Amazon Textract to turn scanned cards into leads, with automated email follow-up.",
-      "Launched client portal features: showing requests, QR home sharing, listing alerts, and home value reports.",
-      "Closed a stored XSS risk in file uploads without restricting attachment types.",
+      "Ship to AWS through GitHub Actions CI/CD, backed by 7,800+ automated tests.",
+      "Built business-card lead capture that uses Amazon Textract to turn scanned cards into CRM leads.",
     ],
-    tech: ["React", "Node.js", "Express", "MySQL", "Redis", "Stripe", "AWS", "GitHub Actions", "Jest", "Vitest", "Flask"],
+    feature: {
+      title: "Sunny AI",
+      label: "LEAD PROJECT",
+      intro:
+        "Rebuilt the CRM's read-only chat assistant into Sunny, an AI agent that does real work for real estate agents by chat or live voice.",
+      stats: [
+        { value: "95", label: "CRM tools it can use" },
+        { value: "840+", label: "Automated tests" },
+        { value: "600+", label: "Questions in its answer test" },
+      ],
+      items: [
+        {
+          title: "Does the work",
+          text: "Handles contacts, leads, deals, showings, property searches, newsletters, and e-signature documents from a plain request.",
+        },
+        {
+          title: "Live voice",
+          text: "Holds real-time conversations over WebSockets. Users can interrupt mid-sentence, and canceled requests never run.",
+        },
+        {
+          title: "Shows you on screen",
+          text: "Moves a cursor through the real CRM to complete tasks, and teaches spoken, step-by-step lessons in a practice mode that saves nothing.",
+        },
+        {
+          title: "Keeps people in control",
+          text: "Prepares emails, messages, and signature requests, but only sends them when the user chooses to. Most confirmed changes can be undone.",
+        },
+        {
+          title: "Respects permissions",
+          text: "Checks every tool call against the user's own access and plan. Identity comes from the login, never from the AI.",
+        },
+        {
+          title: "Tested answers",
+          text: "Answers from a library of 290+ help entries. The test suite fails if fewer than 98% of its questions find the right one.",
+        },
+        {
+          title: "One assistant, four places",
+          text: "Runs in the CRM, the client portal, the marketing website, and open house check-in, where it fills in the form by voice.",
+        },
+        {
+          title: "Built for production",
+          text: "Tracks usage per account, applies limits, retries failed AI calls, and falls back to a backup voice when needed.",
+        },
+      ],
+    },
+    tech: ["React", "Node.js", "Express", "MySQL", "Redis", "AI Agents", "Tool Calling", "Realtime Voice", "Socket.IO", "Stripe", "AWS", "GitHub Actions", "Jest", "Vitest"],
   },
-  // TODO(Tabli): placeholder. Fill in dates, real bullet points, and tech.
   {
-    period: "DATES COMING SOON",
-    role: "Founder",
+    period: "DEC 2026 — PRESENT",
+    role: "Founder & Full Stack Developer",
     company: "TABLI · STARTUP",
-    points: ["Founded a startup that creates websites for clients. More details coming soon."],
-    tech: ["Web Design", "Web Development"],
+    points: [
+      "Founded a web design studio that designs, builds, hosts, and maintains custom websites for small businesses.",
+      "Built a client portal where customers follow their website's progress, share files, chat, open support tickets, and manage their plan.",
+      "Developed an admin dashboard for leads, clients, support, and billing, with invoices created through the Wave API.",
+      "Secured accounts with Amazon Cognito, Google sign-in, and short-lived JWT sessions with one-time refresh tokens.",
+      "Defined the serverless AWS infrastructure as code with SAM: Lambda, API Gateway, DynamoDB, S3, CloudFront, and SES.",
+    ],
+    tech: ["React", "Tailwind CSS", "Node.js", "Express", "AWS Lambda", "DynamoDB", "AWS Cognito", "S3", "CloudFront", "AWS SAM"],
   },
   {
-    period: "AUG 2024 — NOV 2024",
+    period: "AUG 2024 — NOV 2024 · REVIVED NOV 2026",
     role: "Full Stack Developer",
     company: "COURSEHUB · TEAM PROJECT · CSULB",
     points: [
       "Built a full-stack platform where students manage courses, share resources, and collaborate.",
       "Secured sign-in with Supabase and JWT sessions that expire after 30 minutes of inactivity.",
       "Developed REST APIs for posts, comments, profiles, friendships, and messaging on Flask and MongoDB.",
+      "Revived the project on my own in 2026, making it mobile-responsive and adding a personalized home feed and global search.",
+      "Built real-time chat with Socket.IO, including typing indicators, unread badges, and posts shared inside messages.",
+      "Sped up the app with MongoDB indexes, single-query post loading, and caching on both the server and client.",
+      "Tightened permissions so only owners can edit channels, only authors can change post photos, and only recipients can answer friend requests.",
     ],
-    tech: ["React", "Tailwind CSS", "Flask", "Supabase Auth", "MongoDB", "JWT"],
+    tech: ["React", "Tailwind CSS", "Flask", "Socket.IO", "MongoDB", "Supabase Auth", "Supabase Storage", "JWT"],
   },
   {
     period: "JUL 2026 — PRESENT",
@@ -272,7 +328,7 @@ const skillGroups = [
       ],
       [
         "Testing",
-        "Jest, Vitest, Supertest, and Testing Library. I extend Office Dojo's 2,500+ test suite with every change I ship.",
+        "Jest, Vitest, Supertest, and Testing Library. I extend Office Dojo's 7,800+ test suite with every change I ship.",
         "PROFESSIONAL",
       ],
       [
@@ -316,8 +372,7 @@ const skillGroups = [
 ];
 
 const projects = [
-  // TODO(Tabli): placeholder. Fill in description, role, tech, and features,
-  // and swap in newer screenshots (src/assets/tabli).
+  // TODO(Tabli): placeholder. Fill in description, role, tech, and features.
   // Worth mentioning: it already earns revenue from client work.
   {
     name: "TABLI",
@@ -331,8 +386,12 @@ const projects = [
     demo: "",
     live: "https://tabli.website",
     images: [
-      { src: tabliSignUp, alt: "Tabli client sign-up page" },
+      { src: tabliLanding, alt: "Tabli landing page" },
+      { src: tabliPortfolio, alt: "Tabli portfolio section with recent work" },
       { src: tabliPricing, alt: "Tabli pricing plans" },
+      { src: tabliSignUp, alt: "Tabli client sign-up page" },
+      { src: tabliPortal, alt: "Tabli client portal overview with website progress" },
+      { src: tabliWebsite, alt: "Tabli client portal website page with a live preview" },
       { src: tabliChat, alt: "Tabli admin chat with a customer" },
     ],
     color: "#ffe27a",
@@ -342,14 +401,16 @@ const projects = [
     name: "COURSEHUB",
     kicker: "Academic platform",
     description:
-      "A full-stack academic platform that lets students manage courses, share resources, and collaborate with classmates, built with security and scalability in mind.",
-    role: "Team project · Full Stack Developer",
-    tech: ["React", "Tailwind CSS", "Flask", "Supabase Auth", "MongoDB", "JWT"],
+      "A full-stack academic platform that lets students manage courses, share resources, and collaborate with classmates. It began as a team project in 2024, and I revived it on my own in 2026 with new features and a faster, mobile-friendly interface.",
+    role: "Team project, revived solo",
+    tech: ["React", "Tailwind CSS", "Flask", "Socket.IO", "MongoDB", "Supabase", "JWT"],
     features: [
-      "Supabase auth with JWT sessions",
-      "30-minute inactivity expiry",
-      "Friendships & messaging",
-      "Posts, comments & profile CRUD",
+      "Supabase auth with 30-minute inactivity expiry",
+      "Real-time chat with typing indicators",
+      "Personalized home feed",
+      "Search for people, channels & posts",
+      "Course channels with pins & suggestions",
+      "Posts with photos, tags & reactions",
     ],
     github: "https://github.com/looksorn789/CourseHub",
     demo: "https://youtu.be/SAqRzDYyfaU",
@@ -435,6 +496,8 @@ function Cursor() {
   useEffect(() => {
     if (matchMedia("(pointer: coarse)").matches) return;
     const move = (e: MouseEvent) => {
+      // Hides the system cursor (see index.css), only once ours is following the mouse.
+      document.documentElement.classList.add("custom-cursor");
       dot.current?.style.setProperty("transform", `translate3d(${e.clientX}px,${e.clientY}px,0)`);
       halo.current?.animate(
         { transform: `translate3d(${e.clientX}px,${e.clientY}px,0)` },
@@ -442,13 +505,63 @@ function Cursor() {
       );
     };
     window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
+    return () => {
+      window.removeEventListener("mousemove", move);
+      document.documentElement.classList.remove("custom-cursor");
+    };
   }, []);
   return (
     <>
       <div ref={halo} className="cursor-halo" />
       <div ref={dot} className="cursor-dot" />
     </>
+  );
+}
+
+// The code behind the hero. Each line is a list of [token type, text]; types are the .tok-* colors in index.css.
+const heroCode: [string, string][][] = [
+  [["key", "import"], ["", " { react, node, aws } "], ["key", "from"], ["str", ' "./stack"'], ["", ";"]],
+  [],
+  [["com", "// from the first click to the database"]],
+  [["key", "const"], ["name", " engineer"], ["", " = {"]],
+  [["prop", "  name"], ["", ": "], ["str", '"Patrick Bootchot"'], ["", ","]],
+  [["prop", "  role"], ["", ": "], ["str", '"Full Stack Engineer"'], ["", ","]],
+  [["prop", "  frontend"], ["", ": ["], ["str", '"React"'], ["", ", "], ["str", '"Tailwind CSS"'], ["", "],"]],
+  [["prop", "  backend"], ["", ": ["], ["str", '"Node.js"'], ["", ", "], ["str", '"ASP.NET Core"'], ["", "],"]],
+  [["prop", "  data"], ["", ": ["], ["str", '"MySQL"'], ["", ", "], ["str", '"PostgreSQL"'], ["", ", "], ["str", '"Redis"'], ["", "],"]],
+  [["", "};"]],
+  [],
+  [["key", "export async function"], ["name", " ship"], ["", "(feature) {"]],
+  [["key", "  const"], ["", " build = "], ["key", "await"], ["name", " design"], ["", "(feature);"]],
+  [["key", "  await"], ["name", " test"], ["", "(build);"]],
+  [["key", "  await"], ["name", " deploy"], ["", "(build, aws);"]],
+  [["key", "  return"], ["name", " support"], ["", "(build);"]],
+  [["", "}"]],
+];
+
+function HeroCode() {
+  return (
+    <div className="hero-code" aria-hidden="true">
+      <div className="hero-code-bar">
+        <i />
+        <i />
+        <i />
+        <span>engineer.ts</span>
+      </div>
+      <pre>
+        {heroCode.map((line, i) => (
+          <div key={i}>
+            <b>{i + 1}</b>
+            {line.map(([type, text], j) => (
+              <span key={j} className={type && `tok-${type}`}>
+                {text}
+              </span>
+            ))}
+            {i === heroCode.length - 1 && <i className="hero-caret" />}
+          </div>
+        ))}
+      </pre>
+    </div>
   );
 }
 
@@ -616,24 +729,21 @@ export default function App() {
 
       <section id="home" className="hero">
         <div className="hero-glow" />
-        <div className="planet hero-planet">
-          <div className="planet-ring" />
-          <div className="planet-light" />
-        </div>
+        <HeroCode />
         <div className="hero-copy">
           <div className="eyebrow">
             <span />
             FULLSTACK DEVELOPER · LOS ANGELES, CA
           </div>
           <h1>
-            ENGINEERING
+            FULL <em>STACK</em>
             <br />
-            <em>RELIABLE</em> SOFTWARE.
+            ENGINEER.
           </h1>
           <div className="hero-meta">
             <div>
               <strong>PATRICK BOOTCHOT</strong>
-              <span>FULLSTACK DEVELOPER @ OFFICE DOJO</span>
+              <span>HEAD SOFTWARE DEVELOPER @ OFFICE DOJO</span>
             </div>
             <p>
               I design, ship, and support full-stack web applications, from React interfaces to
@@ -688,7 +798,7 @@ export default function App() {
             </p>
             <div className="bio-grid reveal">
               <p>
-                I'm Patrick (Pornthep) Bootchot, a fullstack developer at Office Dojo in Los
+                I'm Patrick (Pornthep) Bootchot, the Head Software Developer at Office Dojo in Los
                 Angeles. I own day-to-day development and production support for a real estate CRM
                 and subscription platform, shipping features across a React frontend, Node.js and
                 Express APIs, MySQL and Redis, Stripe billing, and AWS infrastructure.
@@ -704,7 +814,7 @@ export default function App() {
             <div className="fact-row reveal">
               <div>
                 <small>CURRENTLY</small>
-                <strong>Fullstack Developer</strong>
+                <strong>Head Software Developer</strong>
                 <span>Office Dojo · Los Angeles</span>
               </div>
               <div>
@@ -746,6 +856,29 @@ export default function App() {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                {exp.feature && (
+                  <section className="exp-feature" aria-label={exp.feature.title}>
+                    <span className="exp-feature-label">{exp.feature.label}</span>
+                    <h5>{exp.feature.title}</h5>
+                    <p className="exp-feature-intro">{exp.feature.intro}</p>
+                    <dl className="exp-feature-stats">
+                      {exp.feature.stats.map((s) => (
+                        <div key={s.label}>
+                          <dt>{s.label}</dt>
+                          <dd>{s.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="exp-feature-grid">
+                      {exp.feature.items.map((item) => (
+                        <div key={item.title}>
+                          <h6>{item.title}</h6>
+                          <p>{item.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
                 <div className="tags">
                   {exp.tech.map((t) => (
                     <span key={t}>{t}</span>
@@ -815,31 +948,33 @@ export default function App() {
           copy="The languages, frameworks, and infrastructure I use to design, ship, and run production software. Select a technology to see where I've used it."
         />
         <div className="skills-layout reveal">
-          <div className="skill-groups">
+          <div className="skill-tabs">
             {skillGroups.map((group, gi) => (
-              <div
-                className={`skill-group ${activeSkill[0] === gi ? "active" : ""}`}
+              <button
                 key={group.title}
+                className={activeSkill[0] === gi ? "active" : ""}
+                aria-pressed={activeSkill[0] === gi}
+                onClick={() => setActiveSkill([gi, 0])}
               >
-                <button className="group-title" onClick={() => setActiveSkill([gi, 0])}>
-                  <span>{group.code}</span>
-                  {group.title}
-                  <Icon name="arrow" />
-                </button>
-                <div className="constellation">
-                  {group.items.map((item, ii) => (
-                    <button
-                      key={item[0]}
-                      className={activeSkill[0] === gi && activeSkill[1] === ii ? "active" : ""}
-                      onClick={() => setActiveSkill([gi, ii])}
-                    >
-                      <i />
-                      <span>{item[0]}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+                {group.title}
+              </button>
             ))}
+          </div>
+          <div className="skill-list">
+            {skillGroups[activeSkill[0]].items.map((item, ii) => {
+              const active = activeSkill[1] === ii;
+              return (
+                <div className={`skill-row ${active ? "active" : ""}`} key={item[0]}>
+                  <button aria-pressed={active} onClick={() => setActiveSkill([activeSkill[0], ii])}>
+                    <i />
+                    <span>{item[0]}</span>
+                    <Icon name="arrow" size={22} />
+                  </button>
+                  {/* Small screens show the details here instead of in the side panel. */}
+                  {active && <p>{item[1]}</p>}
+                </div>
+              );
+            })}
           </div>
           <aside className="skill-detail" key={selectedSkill[0]}>
             <div className="skill-visual">
@@ -847,7 +982,6 @@ export default function App() {
               <i />
               <b />
             </div>
-            <small>SELECTED TECHNOLOGY</small>
             <h3>{selectedSkill[0]}</h3>
             <p>{selectedSkill[1]}</p>
             <div className="detail-signal">
